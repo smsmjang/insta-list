@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Creator List</title>
+    <meta name="referrer" content="no-referrer">
+    <style>
+        /* 1. Global Reset & Fonts */
+        * { box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            margin: 0;
+            padding: 0;
+            color: #262626;
+        }
+
+        /* 2. Top Navigation Bar */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #dbdbdb;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 975px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; text-decoration: none; color: #262626; }
+
+        .sync-btn {
+            background-color: #0095f6;
+            color: #fff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .sync-btn:hover { background-color: #1877f2; }
+
+        /* 3. Main Grid Layout (Like Instagram) */
+        main {
+            max-width: 975px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns like the sample site */
+            gap: 28px;
+        }
+
+        /* 4. Creator Card Style */
+        .creator-card {
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            overflow: hidden;
+            text-align: center;
+            padding: 30px 20px;
+            transition: box-shadow 0.2s;
+        }
+        .creator-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+        .profile-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid #dbdbdb;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .id-label { font-weight: 700; font-size: 16px; margin-bottom: 4px; display: block; }
+        .name-label { color: #8e8e8e; font-size: 14px; margin-bottom: 15px; display: block; }
+        .bio-text { font-size: 14px; line-height: 1.5; color: #262626; margin-bottom: 20px; min-height: 45px; }
+
+        /* 5. Buttons & Links */
+        .follow-btn {
+            display: inline-block;
+            width: 100%;
+            background-color: #0095f6;
+            color: white;
+            text-align: center;
+            padding: 8px 0;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .follow-btn:hover { background-color: #1877f2; }
+
+        .stats-area {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #efefef;
+            display: flex;
+            justify-content: space-around;
+            font-size: 13px;
+            color: #8e8e8e;
+        }
+        .stats-area b { color: #262626; }
+
+        /* Responsive: 1 column for mobile */
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: repeat(1, 1fr); }
+            .nav-container { justify-content: space-around; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">Directory</a>
+            <a href="/update" class="sync-btn" onclick="return confirm('Do you want to sync with Google Sheets? It takes about 5-10 seconds per ID.')">Sync Now</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="grid">
+            
+            <div class="creator-card">
+                <div class="profile-container">
+                    <img src="static/profiles/bookae_2021.jpg" 
+                        class="profile-img" 
+                        referrerpolicy="no-referrer"
+                        onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                </div>
+                
+                <span class="id-label">@bookae_2021</span>
+                <span class="name-label">Audrey Ahn</span>
+                
+                <div class="bio-text">
+                    @GOGODIVE
+BASIC PERFORMER MERMAID Inst
+PADI Open Water Scuba Inst🌐
+PADI Freediver Inst🤿
+PADI Mermaid...
+                </div>
+
+                <a href="https://www.instagram.com/bookae_2021/" target="_blank" class="follow-btn">Follow</a>
+
+                <div class="stats-area">
+                    <span><b>990</b> Followers</span>
+                    <span><b>Public</b></span>
+                </div>
+            </div>
+            
+            <div class="creator-card">
+                <div class="profile-container">
+                    <img src="static/profiles/funkihun.jpg" 
+                        class="profile-img" 
+                        referrerpolicy="no-referrer"
+                        onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                </div>
+                
+                <span class="id-label">@funkihun</span>
+                <span class="name-label">김기훈 | 프리다이빙 &amp; 스쿠버다이빙 강사 |</span>
+                
+                <div class="bio-text">
+                    🤿🧜‍♂️⛺️🐾💡
+@gogodive
+                </div>
+
+                <a href="https://www.instagram.com/funkihun/" target="_blank" class="follow-btn">Follow</a>
+
+                <div class="stats-area">
+                    <span><b>1300</b> Followers</span>
+                    <span><b>Public</b></span>
+                </div>
+            </div>
+            
+            <div class="creator-card">
+                <div class="profile-container">
+                    <img src="static/profiles/sunnyo_oa.jpg" 
+                        class="profile-img" 
+                        referrerpolicy="no-referrer"
+                        onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                </div>
+                
+                <span class="id-label">@sunnyo_oa</span>
+                <span class="name-label">매앵</span>
+                
+                <div class="bio-text">
+                    🌱🌱🤿🤿🧜‍♂️🧜‍♂️🧜‍♂️🧜‍♂️🎣🎣🎣
+식물계정 @sunfrica
+                </div>
+
+                <a href="https://www.instagram.com/sunnyo_oa/" target="_blank" class="follow-btn">Follow</a>
+
+                <div class="stats-area">
+                    <span><b>646</b> Followers</span>
+                    <span><b>Public</b></span>
+                </div>
+            </div>
+            
+            <div class="creator-card">
+                <div class="profile-container">
+                    <img src="static/profiles/yeoriyeori.jpg" 
+                        class="profile-img" 
+                        referrerpolicy="no-referrer"
+                        onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                </div>
+                
+                <span class="id-label">@yeoriyeori</span>
+                <span class="name-label">남성열</span>
+                
+                <div class="bio-text">
+                    Photographer
+Freediving Instructor 
+Scuba Diver
+CWT 53m FIM 48m
+                </div>
+
+                <a href="https://www.instagram.com/yeoriyeori/" target="_blank" class="follow-btn">Follow</a>
+
+                <div class="stats-area">
+                    <span><b>1884</b> Followers</span>
+                    <span><b>Public</b></span>
+                </div>
+            </div>
+            
+            <div class="creator-card">
+                <div class="profile-container">
+                    <img src="static/profiles/23.baoh.jpg" 
+                        class="profile-img" 
+                        referrerpolicy="no-referrer"
+                        onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                </div>
+                
+                <span class="id-label">@23.baoh</span>
+                <span class="name-label">바오</span>
+                
+                <div class="bio-text">
+                    #극진공수도  #프리다이버강사 #공학박사  중 #padi #padiinstructor 
+📍인하대 학사/석사/박사(진) ㅎ
+                </div>
+
+                <a href="https://www.instagram.com/23.baoh/" target="_blank" class="follow-btn">Follow</a>
+
+                <div class="stats-area">
+                    <span><b>121</b> Followers</span>
+                    <span><b>Public</b></span>
+                </div>
+            </div>
+            
+            <div class="creator-card">
+                <div class="profile-container">
+                    <img src="static/profiles/bly_dani_02.jpg" 
+                        class="profile-img" 
+                        referrerpolicy="no-referrer"
+                        onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                </div>
+                
+                <span class="id-label">@bly_dani_02</span>
+                <span class="name-label">🪼DANI🧜‍♀️mermaid instructor🦭 민다은🪼</span>
+                
+                <div class="bio-text">
+                    ⛰️🏕🧜‍♀️숲..산..(?)속 인어🐳🐋🐬
+                </div>
+
+                <a href="https://www.instagram.com/bly_dani_02/" target="_blank" class="follow-btn">Follow</a>
+
+                <div class="stats-area">
+                    <span><b>246</b> Followers</span>
+                    <span><b>Public</b></span>
+                </div>
+            </div>
+            
+            <div class="creator-card">
+                <div class="profile-container">
+                    <img src="static/profiles/bono_dive.jpg" 
+                        class="profile-img" 
+                        referrerpolicy="no-referrer"
+                        onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                </div>
+                
+                <span class="id-label">@bono_dive</span>
+                <span class="name-label">임내현</span>
+                
+                <div class="bio-text">
+                    11.10 프다 계정
+                </div>
+
+                <a href="https://www.instagram.com/bono_dive/" target="_blank" class="follow-btn">Follow</a>
+
+                <div class="stats-area">
+                    <span><b>771</b> Followers</span>
+                    <span><b>Public</b></span>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+</body>
+</html>
